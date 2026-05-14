@@ -1,0 +1,193 @@
+/* ძირითადი ცვლადები და რესეტი */
+:root {
+    --primary-color: #0071e3; /* Apple-ის ლურჯი */
+    --hover-color: #005bb5;
+    --bg-color: #f5f5f7; /* ღია ნაცრისფერი ფონი */
+    --card-bg: #ffffff;
+    --text-dark: #1d1d1f;
+    --text-gray: #86868b;
+    --shadow: 0 4px 12px rgba(0,0,0,0.08);
+    --transition: all 0.3s ease;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-dark);
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+/* ნავიგაცია */
+.navbar {
+    background: rgba(255, 255, 255, 0.8);
+    backdrop-filter: blur(10px);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 5%;
+    box-shadow: 0 1px 5px rgba(0,0,0,0.05);
+}
+
+.logo {
+    font-size: 1.5rem;
+    font-weight: 600;
+    cursor: pointer;
+    color: var(--text-dark);
+}
+
+.navbar nav button {
+    background: none;
+    border: none;
+    margin-left: 1rem;
+    font-size: 1rem;
+    cursor: pointer;
+    color: var(--text-dark);
+    transition: var(--transition);
+}
+
+.navbar nav button:hover {
+    color: var(--primary-color);
+}
+
+/* ღილაკების სტილები */
+.btn-primary {
+    background: var(--primary-color) !important;
+    color: white !important;
+    padding: 0.5rem 1.2rem;
+    border-radius: 20px;
+}
+
+.btn-primary:hover {
+    background: var(--hover-color) !important;
+}
+
+.btn-outline {
+    border: 1px solid var(--text-dark) !important;
+    padding: 0.4rem 1.2rem;
+    border-radius: 20px;
+}
+
+/* სექციების დამალვა/გამოჩენა */
+main { flex: 1; }
+.hidden { display: none !important; }
+.active { display: block; animation: fadeIn 0.4s ease; }
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* მთავარი გვერდი და პროდუქტები */
+.hero {
+    text-align: center;
+    padding: 4rem 1rem;
+    background: #fff;
+    margin-bottom: 2rem;
+}
+
+.hero h1 { font-size: 2.5rem; margin-bottom: 1rem; }
+.hero p { color: var(--text-gray); font-size: 1.1rem; }
+
+.container { max-width: 1200px; margin: 0 auto; padding: 0 1rem; }
+.section-title { margin-bottom: 2rem; font-size: 1.5rem; }
+
+.products-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 2rem;
+    padding-bottom: 3rem;
+}
+
+/* პროდუქტის ბარათი */
+.product-card {
+    background: var(--card-bg);
+    border-radius: 16px;
+    padding: 1.5rem;
+    text-align: center;
+    box-shadow: var(--shadow);
+    transition: var(--transition);
+    cursor: pointer;
+}
+
+.product-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.12);
+}
+
+.product-card img {
+    max-width: 100%;
+    height: 180px;
+    object-fit: contain;
+    margin-bottom: 1rem;
+}
+
+.product-price {
+    color: var(--primary-color);
+    font-weight: 600;
+    font-size: 1.2rem;
+    margin-top: 0.5rem;
+}
+
+/* ავტორიზაციის ფორმები */
+.auth-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 4rem 1rem;
+}
+
+.auth-card {
+    background: var(--card-bg);
+    padding: 2.5rem;
+    border-radius: 20px;
+    box-shadow: var(--shadow);
+    width: 100%;
+    max-width: 400px;
+}
+
+.auth-card h2 { text-align: center; margin-bottom: 2rem; }
+
+.input-group { margin-bottom: 1.5rem; }
+.input-group label { display: block; margin-bottom: 0.5rem; color: var(--text-gray); font-size: 0.9rem; }
+.input-group input {
+    width: 100%;
+    padding: 0.8rem;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    font-size: 1rem;
+    outline: none;
+    transition: var(--transition);
+}
+
+.input-group input:focus { border-color: var(--primary-color); }
+
+.full-width { width: 100%; padding: 0.8rem; border-radius: 10px; font-size: 1rem; margin-top: 1rem; }
+
+.switch-auth {
+    text-align: center;
+    margin-top: 1.5rem;
+    font-size: 0.9rem;
+    color: var(--text-gray);
+}
+.switch-auth span { color: var(--primary-color); cursor: pointer; font-weight: 500; }
+
+/* სარდაფი */
+.footer {
+    text-align: center;
+    padding: 1.5rem;
+    background: #fff;
+    color: var(--text-gray);
+    font-size: 0.9rem;
+    border-top: 1px solid #eaeaea;
+}

@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TechShop - Premium Electronics</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Google Fonts: Poppins -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- Header (ნავიგაცია) -->
+    <header class="navbar">
+        <div class="logo" onclick="showPage('home')">TechShop.</div>
+        <nav>
+            <button onclick="showPage('home')">მთავარი</button>
+            <button onclick="showPage('login')" class="btn-outline">შესვლა</button>
+            <button onclick="showPage('register')" class="btn-primary">რეგისტრაცია</button>
+        </nav>
+    </header>
+
+    <!-- მთავარი კონტენტი -->
+    <main id="main-content">
+        
+        <!-- 1. მთავარი გვერდი (პროდუქტები) -->
+        <section id="home-page" class="page active">
+            <div class="hero">
+                <h1>აღმოაჩინე მომავლის ტექნოლოგიები</h1>
+                <p>საუკეთესო სმარტფონები, ლეპტოპები და აქსესუარები ერთ სივრცეში.</p>
+            </div>
+            
+            <div class="container">
+                <h2 class="section-title">ჩვენი პროდუქტები</h2>
+                <!-- აქ JavaScript ჩატვირთავს პროდუქტებს შენი API-დან -->
+                <div class="products-grid" id="products-container">
+                    <p class="loading">პროდუქტები იტვირთება...</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. ავტორიზაციის გვერდი (ლოგინი) -->
+        <section id="login-page" class="page hidden">
+            <div class="auth-container">
+                <div class="auth-card">
+                    <h2>სისტემაში შესვლა</h2>
+                    <form id="login-form">
+                        <div class="input-group">
+                            <label>ელ. ფოსტა</label>
+                            <input type="email" required placeholder="მაგ: user@mail.com">
+                        </div>
+                        <div class="input-group">
+                            <label>პაროლი</label>
+                            <input type="password" required placeholder="შეიყვანეთ პაროლი">
+                        </div>
+                        <button type="submit" class="btn-primary full-width">შესვლა</button>
+                    </form>
+                    <p class="switch-auth">არ გაქვს ანგარიში? <span onclick="showPage('register')">დარეგისტრირდი</span></p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. რეგისტრაციის გვერდი -->
+        <section id="register-page" class="page hidden">
+            <div class="auth-container">
+                <div class="auth-card">
+                    <h2>ახალი ანგარიში</h2>
+                    <form id="register-form">
+                        <div class="input-group">
+                            <label>სახელი და გვარი</label>
+                            <input type="text" required placeholder="მაგ: ბაჩანა...">
+                        </div>
+                        <div class="input-group">
+                            <label>ელ. ფოსტა</label>
+                            <input type="email" required placeholder="მაგ: user@mail.com">
+                        </div>
+                        <div class="input-group">
+                            <label>პაროლი</label>
+                            <input type="password" required placeholder="მოიფიქრეთ პაროლი">
+                        </div>
+                        <button type="submit" class="btn-primary full-width">რეგისტრაცია</button>
+                    </form>
+                    <p class="switch-auth">უკვე გაქვს ანგარიში? <span onclick="showPage('login')">შედი</span></p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer (სარდაფი) -->
+    <footer class="footer">
+        <p> ყველა უფლება დაცულია.</p>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>
